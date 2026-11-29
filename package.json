@@ -3,13 +3,18 @@
   "version": "1.0.0",
   "description": "Scrapes buttons and links to help train ML",
   "main": "index.js",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "check": "node --check index.js && node --check test/index.test.js",
+    "test": "node --test test/index.test.js",
     "clean": "rm -rf ./data/images/{buttons,text-links}/*.{png,jpeg}",
     "generate-zip": "(cd ./data && tar -cvzf images.tgz ./images/)",
     "sha": "find ./data/images -type f \\( -name '*.png' -o -name '*.jpeg' \\) | xargs -I {} shasum {} | sort > ./data/images.sha",
     "dedupe-images": "find ./data/images -type f \\( -name '*.png' -o -name '*.jpeg' \\) | xargs -I {} shasum {} | awk 'h[$1]{ printf \"%s \", $2; next }{ h[$1] = $2 }' | xargs rm",
-    "scrape": "cat urls.txt | xargs | sed 's/ / --url=/g' | xargs node index.js"
+    "scrape": "node index.js --file urls.txt"
   },
   "repository": {
     "type": "git",
@@ -20,12 +25,11 @@
   "bugs": {
     "url": "https://github.com/PaulKinlan/button-and-link-scraper/issues"
   },
-  "type": "module",
   "homepage": "https://github.com/PaulKinlan/button-and-link-scraper#readme",
   "dependencies": {
-    "minimist": "^1.2.7",
-    "puppeteer": "^19.4.0",
-    "sharp": "^0.31.3",
-    "uuid": "^9.0.0"
+    "minimist": "^1.2.8",
+    "puppeteer": "^24.12.0",
+    "sharp": "^0.34.2",
+    "uuid": "^11.1.0"
   }
 }
