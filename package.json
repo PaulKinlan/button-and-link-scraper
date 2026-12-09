@@ -28,8 +28,8 @@
   "homepage": "https://github.com/PaulKinlan/button-and-link-scraper#readme",
   "dependencies": {
     "minimist": "^1.2.8",
-    "puppeteer": "^24.12.0",
-    "sharp": "^0.34.2",
-    "uuid": "^11.1.0"
+    "puppeteer": "^26.0.0",
+    "sharp": "^0.35.5",
+    "uuid": "^14.0.0"
   }
 }
